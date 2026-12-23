@@ -41,6 +41,8 @@ class MClient {
     return 'PROXY $proxy; DIRECT';
   }
 
+  /// Opens the connection for a request: `dart:io` leaves both the DNS lookup
+  /// and, without a proxy, the TLS handshake to a `connectionFactory`.
   static Future<ConnectionTask<Socket>> _dnsAwareConnect(
     Uri uri,
     String? proxyHost,
@@ -56,9 +58,15 @@ class MClient {
       if (dohUrl != null && dohUrl.isNotEmpty) {
         final resolved = await _resolveViaDoh(dohUrl, host);
         if (resolved != null) {
-          return Socket.startConnect(resolved, port);
+          final task = await Socket.startConnect(resolved, port);
+          if (!uri.isScheme('https')) return task;
+          return ConnectionTask.fromSocket(
+            task.socket.then((s) => SecureSocket.secure(s, host: host)),
+            task.cancel,
+          );
         }
       }
+      if (uri.isScheme('https')) return SecureSocket.startConnect(host, port);
     }
 
     return Socket.startConnect(host, port);
