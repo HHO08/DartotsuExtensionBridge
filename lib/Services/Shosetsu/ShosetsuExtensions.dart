@@ -96,12 +96,8 @@ class ShosetsuExtensions extends Extension
   Set<String> get schemes => {"shosetsu"};
 
   @override
-  void handleSchemes(Uri uri) {
-    final url = uri.queryParameters["url"];
-    if (url != null && url.isNotEmpty) {
-      addRepo(url, ItemType.novel);
-    }
-  }
+  Future<void> handleSchemes(Uri uri) =>
+      addLinkedRepos({ItemType.novel: uri.queryParameters["url"]});
 }
 
 class ShosetsuPlugin extends DownloadablePlugin {

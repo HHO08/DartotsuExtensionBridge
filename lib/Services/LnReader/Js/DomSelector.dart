@@ -2,10 +2,8 @@ import 'package:html/dom.dart';
 import 'package:pseudom/pseudom.dart' as pseudom;
 
 /// Self-contained CSS-selector support for the `html` package, used by
-/// LNReader's cheerio polyfill ([Cheerio]). Ported from Mangayomi's
-/// `dom_extensions.dart` but trimmed to just `select` / `selectFirst` plus the
-/// custom pseudo-class handlers, so the LnReader backend carries no dependency
-/// on the Mangayomi tree.
+/// LNReader's cheerio polyfill ([Cheerio]): `select` / `selectFirst` plus the
+/// custom pseudo-class handlers.
 
 final _nthPattern = RegExp(r'^(\d*)n([+-]?\d+)?$');
 

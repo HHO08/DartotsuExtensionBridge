@@ -100,12 +100,10 @@ class AniyomiExtensions extends Extension
   Set<String> get schemes => {"aniyomi", "tachiyomi", "mihon"};
 
   @override
-  void handleSchemes(Uri uri) {
-    final url = uri.queryParameters["url"];
-    if (url != null && url.isNotEmpty) {
-      addRepo(url, uri.scheme == "aniyomi" ? ItemType.anime : ItemType.manga);
-    }
-  }
+  Future<void> handleSchemes(Uri uri) => addLinkedRepos({
+    uri.scheme == "aniyomi" ? ItemType.anime : ItemType.manga:
+        uri.queryParameters["url"],
+  });
 
   @override
   List<ExtensionSetting> settings(BuildContext context) {

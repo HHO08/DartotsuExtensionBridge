@@ -348,7 +348,27 @@ abstract class Extension {
 
   Set<String> get schemes => {};
 
-  void handleSchemes(Uri uri) {}
+  /// Adds the repository that [uri], a link with one of [schemes], points to.
+  /// Fails like [addRepo], with a message for the user.
+  Future<void> handleSchemes(Uri uri) => addLinkedRepos(const {});
+
+  /// Adds the [repos] a link has. Fails when it has none, or when none of them
+  /// could be added.
+  @protected
+  Future<void> addLinkedRepos(Map<ItemType, String?> repos) async {
+    Object failure = const RepoException('This link has no repository in it.');
+    var added = false;
+    for (final MapEntry(key: type, value: url) in repos.entries) {
+      if (url == null || url.isEmpty) continue;
+      try {
+        await addRepo(url, type).drain<void>();
+        added = true;
+      } catch (e) {
+        failure = e;
+      }
+    }
+    if (!added) throw failure;
+  }
 
   List<ExtensionSetting> settings(BuildContext context) => [];
 

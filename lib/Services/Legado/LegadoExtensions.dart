@@ -210,13 +210,10 @@ class LegadoExtensions extends Extension
   Set<String> get schemes => {'legado', 'yuedu'};
 
   @override
-  void handleSchemes(Uri uri) {
-    final url =
+  Future<void> handleSchemes(Uri uri) => addLinkedRepos({
+    ItemType.novel:
         uri.queryParameters['src'] ??
         uri.queryParameters['url'] ??
-        uri.queryParameters['data'];
-    if (url != null && url.isNotEmpty) {
-      addRepo(url, ItemType.novel);
-    }
-  }
+        uri.queryParameters['data'],
+  });
 }

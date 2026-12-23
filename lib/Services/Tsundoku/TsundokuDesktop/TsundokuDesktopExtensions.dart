@@ -90,7 +90,8 @@ class TsundokuDesktopExtensions extends Extension
   Set<String> get schemes => {"tsundoku"};
 
   @override
-  void handleSchemes(Uri uri) {}
+  Future<void> handleSchemes(Uri uri) =>
+      addLinkedRepos({ItemType.novel: uri.queryParameters["url"]});
 
   @override
   List<ExtensionSetting> settings(context) => [];

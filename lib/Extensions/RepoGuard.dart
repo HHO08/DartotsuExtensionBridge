@@ -16,13 +16,15 @@ enum RepoFormat {
   tachiyomi('Aniyomi / Tsundoku'),
   iReader('IReader'),
   cloudStream('CloudStream'),
-  mangayomi('Mangayomi'),
   sora('Sora'),
   lnReader('LNReader'),
   legado('Legado'),
   aidoku('Aidoku'),
   kotatsu('Kotatsu'),
-  shosetsu('Shosetsu');
+  shosetsu('Shosetsu'),
+  stremio('Stremio'),
+  nuvio('Nuvio'),
+  seanime('Seanime');
 
   const RepoFormat(this.label);
 
@@ -100,7 +102,16 @@ RepoFormat? detectRepoFormat(List<int> bytes, {String? url}) {
     if (decoded.containsKey('scripts') && decoded.containsKey('libraries')) {
       return RepoFormat.shosetsu;
     }
-    for (final key in const ['sources', 'data', 'bookSourceList']) {
+    if (decoded['scrapers'] is List) return RepoFormat.nuvio;
+    if (_isStremioManifest(decoded)) return RepoFormat.stremio;
+    if (_isSeanimeManifest(decoded)) return RepoFormat.seanime;
+    for (final key in const [
+      'sources',
+      'data',
+      'bookSourceList',
+      'addons',
+      'extensions',
+    ]) {
       final list = decoded[key];
       if (list is List) return _formatOfEntries(list);
     }
@@ -124,21 +135,26 @@ RepoFormat? _formatOfEntries(List<dynamic> entries) {
         : RepoFormat.tachiyomi;
   }
   if (entry.containsKey('internalName')) return RepoFormat.cloudStream;
+  if (entry.containsKey('transportUrl')) return RepoFormat.stremio;
+  if (_isSeanimeManifest(entry)) return RepoFormat.seanime;
   if (entry.containsKey('bookSourceUrl')) return RepoFormat.legado;
   if (entry.containsKey('downloadURL') || entry.containsKey('iconURL')) {
     return RepoFormat.aidoku;
   }
   if (entry.containsKey('sourceName')) return RepoFormat.sora;
-  if (entry.containsKey('sourceCodeUrl') ||
-      entry.containsKey('sourceCodeLanguage') ||
-      entry.containsKey('isManga')) {
-    return RepoFormat.mangayomi;
-  }
   if (entry.containsKey('site') && '${entry['url']}'.endsWith('.js')) {
     return RepoFormat.lnReader;
   }
   return null;
 }
+
+bool _isStremioManifest(Map<dynamic, dynamic> json) =>
+    json['resources'] is List && json['types'] is List;
+
+bool _isSeanimeManifest(Map<dynamic, dynamic> json) =>
+    json.containsKey('manifestURI') ||
+    json.containsKey('payloadURI') ||
+    '${json['type']}'.endsWith('-provider');
 
 String _head(List<int> bytes) => utf8.decode(
   bytes.length > 2048 ? bytes.sublist(0, 2048) : bytes,

@@ -130,7 +130,7 @@ class SoraExtensions extends Extension
 
         final matches = switch (itemType) {
           ItemType.anime => type == 'anime' || type == 'movie',
-          ItemType.manga => type == 'mangas',
+          ItemType.manga => type == 'manga' || type == 'mangas',
           _ => false,
         };
 
@@ -292,30 +292,8 @@ class SoraExtensions extends Extension
   Set<String> get schemes => {"sora"};
 
   @override
-  void handleSchemes(Uri uri) {
+  Future<void> handleSchemes(Uri uri) {
     final url = uri.queryParameters["url"];
-    if (url != null && url.isNotEmpty) {
-      _fetchAndAddRepo(url);
-    }
-  }
-
-  Future<void> _fetchAndAddRepo(String url) async {
-    try {
-      final response = await _client.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final json = jsonDecode(response.body) as Map<String, dynamic>;
-        final type = json["type"] as String?;
-
-        final itemType = switch (type?.toLowerCase()) {
-          "anime" => ItemType.anime,
-          "manga" => ItemType.manga,
-          _ => ItemType.anime,
-        };
-
-        await addRepo(url, itemType).drain<void>();
-      }
-    } catch (e) {
-      Logger.log("Failed to fetch repo JSON: $e");
-    }
+    return addLinkedRepos({ItemType.anime: url, ItemType.manga: url});
   }
 }

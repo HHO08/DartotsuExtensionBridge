@@ -11,10 +11,12 @@ import '../../Extensions/Addon.dart';
 import '../../Logger.dart';
 import '../../Network/MClient.dart';
 import '../../Settings/KvStore.dart';
+import '../../Toolkit/FileNames.dart';
 import 'Models/TorrentInfo.dart';
 import 'TorrServerController.dart';
 import 'TorrServerControllerIos.dart';
 import 'TorrServerControllerSubprocess.dart';
+import 'TorrentLink.dart';
 
 /// Downloads and installs the TorrServer binary for Windows, Linux, macOS,
 /// and Android at app runtime.
@@ -64,12 +66,14 @@ class TorrServerAddon extends Addon {
   }
 
   Future<String>? _startStreamFuture;
+  String? _startStreamUrl;
 
   /// Convenience wrapper mirroring the old libtorrent addon's `startStream`:
   /// adds [url] (a magnet URI, an `http(s)://` link to a `.torrent` file, or a
-  /// local `.torrent` file path), waits for its metadata, picks the largest
-  /// streamable file, and returns the playable HTTP stream URL for it. Only
-  /// one stream is kept active at a time — a prior one is stopped first.
+  /// local `.torrent` file path), waits for its metadata, picks the file it
+  /// names (see [TorrentLink]) or the largest streamable one, and returns the
+  /// playable HTTP stream URL for it. Only one stream is kept active at a
+  /// time — a prior one is stopped first.
   Future<String> startStream({
     required String url,
     String? title,
@@ -80,18 +84,26 @@ class TorrServerAddon extends Addon {
     // stopStream() and both add a torrent; whichever finishes last
     // overwrites _activeHash, silently orphaning the loser's torrent (and
     // its downloaded cache) on the server until the whole controller stops.
+    // A different url waits for its turn instead of getting the stream of the
+    // one still starting.
     final inFlight = _startStreamFuture;
-    if (inFlight != null) return inFlight;
+    if (inFlight != null && _startStreamUrl == url) return inFlight;
 
-    final future = _startStreamImpl(
+    Future<String> start() => _startStreamImpl(
       url: url,
       title: title,
       category: category,
       poster: poster,
     );
-    return _startStreamFuture = future.whenComplete(
-      () => _startStreamFuture = null,
-    );
+    final future = inFlight == null
+        ? start()
+        : inFlight.then((_) => start(), onError: (Object _) => start());
+    late final Future<String> tracked;
+    tracked = future.whenComplete(() {
+      if (identical(_startStreamFuture, tracked)) _startStreamFuture = null;
+    });
+    _startStreamUrl = url;
+    return _startStreamFuture = tracked;
   }
 
   Future<String> _startStreamImpl({
@@ -114,7 +126,7 @@ class TorrServerAddon extends Addon {
     _activeHash = added.hash;
 
     final info = await _waitForMetadata(controller, added.hash);
-    final selected = _selectStreamableFile(info);
+    final selected = pickFile(info, url: url);
 
     if (selected == null) {
       throw Exception("No streamable file found in torrent.");
@@ -132,7 +144,7 @@ class TorrServerAddon extends Addon {
   }) async {
     if (url.startsWith("magnet:")) {
       return controller.addTorrent(
-        magnet: url,
+        magnet: TorrentLink.parse(url).url,
         title: title,
         category: category,
         poster: poster,
@@ -188,9 +200,11 @@ class TorrServerAddon extends Addon {
   Future<TorrentInfo> torrentInfo(String hash) async =>
       (await ensureStarted()).getTorrent(hash);
 
-  /// Picks the file of [info] that best matches [episode]: the one whose name
-  /// carries that number, otherwise the biggest streamable file.
-  TorrentFileStat? pickFile(TorrentInfo info, {double? episode}) {
+  /// Picks the file of [info] that is meant: the one the torrent's [url] names
+  /// (see [TorrentLink]), else the one whose name carries the [episode]
+  /// number, otherwise the biggest streamable file.
+  TorrentFileStat? pickFile(TorrentInfo info, {double? episode, String? url}) {
+    final link = url == null ? null : TorrentLink.parse(url);
     final candidates = [
       for (final file in info.fileStats)
         if (_streamableExtensions.contains(
@@ -199,17 +213,16 @@ class TorrServerAddon extends Addon {
           file,
     ];
     if (candidates.isEmpty) return null;
-    if (episode != null && candidates.length > 1) {
-      final wanted = RegExp.escape(
-        episode % 1 == 0 ? episode.toInt().toString() : "$episode",
-      );
-      final pattern = RegExp("(?<![0-9.])0*$wanted(?![0-9])");
-      final tags = RegExp(r"\[[^\]]*\]|\([^)]*\)");
+    if (link?.file case final wanted?) {
+      final name = p.posix.basename(wanted);
       for (final file in candidates) {
-        final name = p
-            .basenameWithoutExtension(file.path)
-            .replaceAll(tags, " ");
-        if (pattern.hasMatch(name)) return file;
+        if (p.posix.basename(file.path) == name) return file;
+      }
+    }
+    final number = link?.episode ?? episode;
+    if (number != null && candidates.length > 1) {
+      for (final file in candidates) {
+        if (episodeNumberOf(file.path) == number) return file;
       }
     }
     return _selectStreamableFile(info);

@@ -7,9 +7,9 @@ import '../../Extensions/Extensions.dart';
 import '../../Logger.dart';
 import '../../Models/Source.dart';
 
-/// Repos that are a single JSON index listing every source (Mangayomi, Sora,
-/// LNReader, Legado, Aidoku): adding one downloads and parses the index, and
-/// refuses it unless it lists sources of the requested type.
+/// Repos that are a single JSON index listing every source (Sora, LNReader,
+/// Legado, Aidoku, Stremio, Nuvio, Seanime): adding one downloads and parses
+/// the index, and refuses it unless it lists sources of the requested type.
 mixin JsonRepoBackend on Extension {
   http.Client get repoClient;
 

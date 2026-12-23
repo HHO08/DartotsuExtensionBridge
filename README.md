@@ -15,7 +15,9 @@ The plugin was built for apps that need to:
 
 Under the hood, the bridge unifies several extension backends already wired into this repository:
 
-- **Mangayomi** — JS/Dart extension scripts (anime, manga, novel)
+- **Stremio** — add-ons (catalogs, streams, subtitles)
+- **Nuvio** — local scrapers, movies and series
+- **Seanime** — streaming, torrent and manga providers
 - **Sora** — JS extension modules (anime, manga)
 - **Aniyomi** — Tachiyomi-style anime/manga extensions
 - **CloudStream** — video-only extensions
@@ -35,14 +37,16 @@ You don't need to know which backend a given source uses. Once a source is insta
 
 ## Platform support
 
-Every backend above is available on Android, iOS, and Windows/Linux/macOS. Mangayomi, Sora, LnReader, and Legado are registered unconditionally. Aniyomi, CloudStream, iReader, Tsundoku, and Kotatsu each ship as two registrations that combine to cover every platform: a native Android build, and a desktop build that also runs on iOS — through a `java` subprocess on real desktops, or an interpreter-only OpenJDK runtime embedded in-process on iOS (since iOS can't spawn a subprocess or JIT).
+Every backend above is available on Android, iOS, and Windows/Linux/macOS. Sora, LnReader, Legado, Stremio, Nuvio, and Seanime are registered unconditionally. Aniyomi, CloudStream, iReader, Tsundoku, and Kotatsu each ship as two registrations that combine to cover every platform: a native Android build, and a desktop build that also runs on iOS — through a `java` subprocess on real desktops, or an interpreter-only OpenJDK runtime embedded in-process on iOS (since iOS can't spawn a subprocess or JIT).
 
 | Extension source | Android | iOS | Windows / Linux / macOS |
 |---|:---:|:---:|:---:|
-| Mangayomi | ✅ | ✅ | ✅ |
 | Sora | ✅ | ✅ | ✅ |
 | LnReader | ✅ | ✅ | ✅ |
 | Legado | ✅ | ✅ | ✅ |
+| Stremio | ✅ | ✅ | ✅ |
+| Nuvio | ✅ | ✅ | ✅ |
+| Seanime | ✅ | ✅ | ✅ |
 | Aniyomi | ✅ | ✅ (embedded JVM) | ✅ |
 | CloudStream | ✅ | ✅ (embedded JVM) | ✅ |
 | iReader | ✅ | ✅ (embedded JVM) | ✅ |
@@ -277,10 +281,9 @@ This project's own license is the [Unabandon Public License (UPL)](LICENSE) — 
 | Tsundoku | [tsundoku-otaku/tsundoku](https://github.com/tsundoku-otaku/tsundoku) | Apache-2.0 |
 | Kotatsu | [KotatsuApp/Kotatsu](https://github.com/KotatsuApp/Kotatsu) | GPL-3.0 |
 | Legado | [RyanYuuki/AnymeXExtensionRuntimeBridge](https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge) | UPL |
-| Mangayomi | [kodjodevf/mangayomi](https://github.com/kodjodevf/mangayomi) | Apache-2.0 |
 | Torrent streaming (`TorrServerAddon`) | [ayman708-UX/torrserver_flutter](https://github.com/ayman708-UX/torrserver_flutter), embedding [YouROK/TorrServer](https://github.com/YouROK/TorrServer) | GPL-3.0 |
 
-Sora, iReader, and LnReader are original implementations of their respective public extension formats, not ports of another project's source, so no separate license applies beyond this repo's own.
+Sora, iReader, LnReader, Stremio, Nuvio, and Seanime are original implementations of their respective public extension formats, not ports of another project's source, so no separate license applies beyond this repo's own.
 
 See [LICENSE](LICENSE) for the full UPL text.
 

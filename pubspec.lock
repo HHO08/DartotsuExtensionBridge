@@ -41,14 +41,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.7.0"
-  asn1lib:
-    dependency: transitive
-    description:
-      name: asn1lib
-      sha256: cfb3cf6a53158918d52dda61bc26f0cc8612a0d3b9dc29e87eaa3423902ca636
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.6.8"
   async:
     dependency: transitive
     description:
@@ -154,7 +146,7 @@ packages:
     source: hosted
     version: "1.19.1"
   convert:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: convert
       sha256: b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68
@@ -177,14 +169,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
-  d4rt:
-    dependency: "direct main"
-    description:
-      name: d4rt
-      sha256: "2c1945b95dbe22a6aa007942c3eae8d1b3bc62939f035d4d8a2d4c15d275c252"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.2.6"
   dart_style:
     dependency: transitive
     description:
@@ -201,31 +185,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.0"
-  encrypt:
-    dependency: "direct main"
-    description:
-      name: encrypt
-      sha256: "62d9aa4670cc2a8798bab89b39fc71b6dfbacf615de6cf5001fb39f7e4a996a2"
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.0.3"
-  epubx:
-    dependency: "direct main"
-    description:
-      path: "."
-      ref: dev
-      resolved-ref: c8203a489fae5683001556b1d323e35f356294fb
-      url: "https://github.com/kodjodevf/epubx.dart.git"
-    source: git
-    version: "4.0.3"
-  expressions:
-    dependency: transitive
-    description:
-      name: expressions
-      sha256: f3b0e99563a9a1bde1138e728eb722f292cc7d2aec55d28136c49b1a370306c5
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.2.5+3"
   fake_async:
     dependency: transitive
     description:
@@ -386,14 +345,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.1"
-  intl:
-    dependency: "direct main"
-    description:
-      name: intl
-      sha256: "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.20.3"
   io:
     dependency: transitive
     description:
@@ -458,14 +409,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.2"
-  js_packer:
-    dependency: "direct main"
-    description:
-      name: js_packer
-      sha256: "1d31c768594787acbab3573573e751fa6cf1e085ddacfd9cafd3d74eddb27060"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.0.6"
   json_annotation:
     dependency: transitive
     description:
@@ -665,14 +608,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
-  pointycastle:
-    dependency: transitive
-    description:
-      name: pointycastle
-      sha256: "4be0097fcf3fd3e8449e53730c631200ebc7b88016acecab2b0da2f0149222fe"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.9.1"
   pool:
     dependency: transitive
     description:
@@ -721,14 +656,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.7.0"
-  quiver:
-    dependency: transitive
-    description:
-      name: quiver
-      sha256: ea0b925899e64ecdfbf9c7becb60d5b50e706ade44a85b2363be2a22d88117d2
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.2.2"
   record_use:
     dependency: transitive
     description:
@@ -737,14 +664,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
-  rxdart:
-    dependency: transitive
-    description:
-      name: rxdart
-      sha256: "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.28.0"
   safe_local_storage:
     dependency: "direct main"
     description:
@@ -1014,22 +933,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.6.1"
-  xpath_selector:
-    dependency: transitive
-    description:
-      name: xpath_selector
-      sha256: "6d8295565a34a6e2821a0721592e584c70421e52a0f54955e0c8e41963db7c90"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.0.2"
-  xpath_selector_html_parser:
-    dependency: "direct main"
-    description:
-      name: xpath_selector_html_parser
-      sha256: ebc562a07832a4062a2bc1c238fd59a81d31d841f15460caeed412ce078af9e0
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.0.1"
   xxh3:
     dependency: transitive
     description:

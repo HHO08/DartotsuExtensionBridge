@@ -211,10 +211,6 @@ class AidokuExtensions extends Extension
   Set<String> get schemes => {"aidoku"};
 
   @override
-  void handleSchemes(Uri uri) {
-    final url = uri.queryParameters["url"];
-    if (url != null && url.isNotEmpty) {
-      addRepo(url, ItemType.manga);
-    }
-  }
+  Future<void> handleSchemes(Uri uri) =>
+      addLinkedRepos({ItemType.manga: uri.queryParameters["url"]});
 }
